@@ -13,16 +13,6 @@ export const metadata = pageMetadata({
   image: assets.demo
 });
 
-const capabilities = [
-  "LED driver development",
-  "Programmable driver platforms",
-  "Advanced dimming and digital control",
-  "Tunable white and color-tuning systems",
-  "Scene panel and lighting control interfaces",
-  "Wireless lighting and system integration",
-  "High-efficiency and reliability engineering"
-];
-
 export default function ContactPage() {
   return (
     <>
@@ -33,35 +23,11 @@ export default function ContactPage() {
         ])}
       />
       <PageHero
-        title="About Us"
-        description="A U.S.-focused, globally integrated lighting technology provider supporting professional LED driver and control projects."
+        title="Contact"
+        description="Talk with LUMIGEAR about product selection, samples, technical support, distributor access, and project-specific LED driver requirements."
         image={assets.demo}
         compact
       />
-      <section className="section" id="company">
-        <div className="container split">
-          <div className="split-content" id="why-lumigear">
-            <p className="eyebrow">Company profile</p>
-            <h2>Engineering, logistics, and support for lighting professionals</h2>
-            <p>
-              LUMIGEAR delivers high-performance, application-specific LED driver
-              and control solutions for architectural, commercial, hospitality,
-              residential, and OEM lighting systems.
-            </p>
-            <ul className="check-list">
-              {capabilities.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <img
-            id="manufacturing"
-            src={assets.allProducts}
-            alt="LUMIGEAR product portfolio"
-            loading="lazy"
-          />
-        </div>
-      </section>
       <section className="section section--muted" id="sales">
         <div className="container contact-grid">
           <div className="contact-info">
@@ -93,7 +59,12 @@ export default function ContactPage() {
               </div>
             </dl>
           </div>
-          <form className="contact-form">
+          <form
+            className="contact-form"
+            action={`mailto:${site.salesEmail}?subject=LUMIGEAR%20Website%20Message`}
+            method="post"
+            encType="text/plain"
+          >
             <h2>Send us a message</h2>
             <label>
               <span>Name *</span>
@@ -121,7 +92,7 @@ export default function ContactPage() {
             <p className="eyebrow">Authorized distributors</p>
             <h2>Local sales support across North America</h2>
           </div>
-          <div className="plain-card" id="certifications">
+          <div className="plain-card">
             <h2>Component Distributors Inc</h2>
             <p>
               Supporting customers across the United States and Canada with local
@@ -137,11 +108,14 @@ export default function ContactPage() {
             </a>
           </div>
           <div className="plain-card" id="exhibitions">
-            <h2>Exhibitions</h2>
+            <h2>Become a distributor</h2>
             <p>
-              Connect with LUMIGEAR for upcoming trade shows, partner events,
-              technical demonstrations, and product launch meetings.
+              Contact LUMIGEAR sales with your region, customer focus, product
+              categories, and distribution capabilities for partnership review.
             </p>
+            <a className="text-link" href={`mailto:${site.salesEmail}?subject=LUMIGEAR%20Distributor%20Inquiry`}>
+              Contact sales <Mail size={16} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>

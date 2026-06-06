@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
-import { ChevronDown, Mail, Phone, Search } from "lucide-react";
-import { assets, site } from "@/lib/site-data";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, Search, X } from "lucide-react";
+import { assets, productCategoryPages, products } from "@/lib/site-data";
 
 const driverLinks = [
   ["/product-category/architectural-pocket-drivers/", "Compact Pocket"],
@@ -78,16 +81,16 @@ const navigation = [
   },
   {
     label: "About Us",
-    href: "/contact-us/",
+    href: "/about-us/",
     columns: [
       {
         title: "About Us",
         links: [
-          ["/contact-us/#company", "Company"],
-          ["/contact-us/#why-lumigear", "Why Lumigear"],
-          ["/contact-us/#manufacturing", "Manufacturing"],
-          ["/contact-us/#certifications", "Certifications"],
-          ["/contact-us/#exhibitions", "Exhibitions"]
+          ["/about-us/#company", "Company"],
+          ["/about-us/#why-lumigear", "Why Lumigear"],
+          ["/about-us/#manufacturing", "Manufacturing"],
+          ["/about-us/#certifications", "Certifications"],
+          ["/about-us/#exhibitions", "Exhibitions"]
         ]
       }
     ]
@@ -110,34 +113,124 @@ const navigation = [
 ];
 
 export default function Header() {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
+  const [query, setQuery] = useState("");
+  const inputRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const results = useMemo(() => {
+    const value = query.trim().toLowerCase();
+    const productResults = products
+      .filter((product) => {
+        if (!value) return true;
+        return [product.title, product.series, product.group, product.output, ...product.tags]
+          .join(" ")
+          .toLowerCase()
+          .includes(value);
+      })
+      .slice(0, 6)
+      .map((product) => ({
+        href: `/product/${product.slug}/`,
+        title: product.title,
+        meta: `${product.series} / ${product.output}`
+      }));
+
+    const categoryResults = productCategoryPages
+      .filter((category) => {
+        if (!value) return ["drivers", "lighgting-control", "constant-voltage-drivers"].includes(category.slug);
+        return `${category.title} ${category.description}`.toLowerCase().includes(value);
+      })
+      .slice(0, 3)
+      .map((category) => ({
+        href: `/product-category/${category.slug}/`,
+        title: category.title,
+        meta: `${category.count} products`
+      }));
+
+    return [...productResults, ...categoryResults];
+  }, [query]);
+
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    inputRef.current?.focus();
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsSearchOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isSearchOpen]);
+
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    },
+    []
+  );
+
+  function openMenu(label) {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    setIsSearchOpen(false);
+    setActiveMenu(label);
+  }
+
+  function closeMenu() {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setActiveMenu(null);
+    }, 140);
+  }
+
+  function closeMenuNow() {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    setActiveMenu(null);
+  }
+
   return (
     <header className="site-header">
-      <div className="top-strip">
-        <div className="container top-strip__inner">
-          <span>U.S. support and global engineering for professional lighting projects</span>
-          <div className="top-strip__links">
-            <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>
-              <Phone size={14} aria-hidden="true" />
-              {site.phone}
-            </a>
-            <a href={`mailto:${site.email}`}>
-              <Mail size={14} aria-hidden="true" />
-              {site.email}
-            </a>
-          </div>
-        </div>
-      </div>
       <div className="nav-shell">
         <div className="container nav">
           <Link className="brand" href="/" aria-label="LUMIGEAR home">
             <img src={assets.logo} alt="LUMIGEAR" />
           </Link>
           <nav className="primary-nav" aria-label="Primary navigation">
-            <Link href="/">Home</Link>
+            <Link href="/" className="nav-link" data-label="Home">
+              <span>Home</span>
+            </Link>
             {navigation.map((item) => (
-              <div className="menu-group" key={item.label}>
-                <Link href={item.href} className="menu-trigger">
-                  {item.label} <ChevronDown size={15} aria-hidden="true" />
+              <div
+                className={activeMenu === item.label ? "menu-group is-open" : "menu-group"}
+                key={item.label}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    closeMenu();
+                  }
+                }}
+                onFocus={() => openMenu(item.label)}
+                onMouseEnter={() => openMenu(item.label)}
+                onMouseLeave={closeMenu}
+              >
+                <Link
+                  href={item.href}
+                  className="menu-trigger"
+                  data-label={item.label}
+                  aria-expanded={activeMenu === item.label}
+                  onClick={closeMenuNow}
+                >
+                  <span>{item.label}</span>
+                  <ChevronDown size={15} aria-hidden="true" />
                 </Link>
                 <div
                   className={item.columns.length > 1 ? "mega-menu mega-menu--wide" : "mega-menu"}
@@ -147,7 +240,7 @@ export default function Header() {
                     <div key={column.title}>
                       <p className="mega-menu__title">{column.title}</p>
                       {column.links.map(([href, label]) => (
-                        <Link href={href} key={`${item.label}-${label}`}>
+                        <Link href={href} key={`${item.label}-${label}`} onClick={closeMenuNow}>
                           {label}
                         </Link>
                       ))}
@@ -157,9 +250,57 @@ export default function Header() {
               </div>
             ))}
           </nav>
-          <Link className="icon-button" href="/products/" aria-label="Search products">
-            <Search size={18} aria-hidden="true" />
+          <button
+            className="icon-button"
+            type="button"
+            aria-label={isSearchOpen ? "Close product search" : "Search products"}
+            aria-expanded={isSearchOpen}
+            onClick={() => {
+              closeMenuNow();
+              setIsSearchOpen((value) => !value);
+            }}
+          >
+            {isSearchOpen ? <X size={18} aria-hidden="true" /> : <Search size={18} aria-hidden="true" />}
+          </button>
+          <Link className="nav-cta" href="/contact-us/#sales">
+            Request Quote
           </Link>
+        </div>
+        <div className={isSearchOpen ? "search-panel is-open" : "search-panel"} aria-hidden={!isSearchOpen}>
+          <div className="container search-panel__inner">
+            <form className="search-panel__form" action="/products/" role="search">
+              <Search size={20} aria-hidden="true" />
+              <label className="sr-only" htmlFor="site-search">
+                Search products
+              </label>
+              <input
+                ref={inputRef}
+                id="site-search"
+                name="s"
+                type="search"
+                placeholder="Search drivers, controls, series, dimming..."
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              <button type="submit">Search</button>
+            </form>
+            <div className="search-results" aria-live="polite">
+              {results.length ? (
+                results.map((result) => (
+                  <Link
+                    href={result.href}
+                    key={`${result.href}-${result.title}`}
+                    onClick={() => setIsSearchOpen(false)}
+                  >
+                    <span>{result.title}</span>
+                    <em>{result.meta}</em>
+                  </Link>
+                ))
+              ) : (
+                <p>No matching products found.</p>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </header>

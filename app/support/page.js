@@ -15,17 +15,24 @@ const downloads = [
   {
     icon: Wrench,
     title: "Programming Tool",
-    body: "Unified software workflow for supported LUMIGEAR programmable LED drivers."
+    body: "Unified software workflow for supported LUMIGEAR programmable LED drivers.",
+    href: `mailto:${site.supportEmail}?subject=LUMIGEAR%20Programming%20Tool%20Access%20Request`,
+    action: "Request access"
   },
   {
     icon: FileText,
     title: "Manual",
-    body: "User guidance for programming interfaces, driver setup, and configuration access."
+    body: "User guidance for programming interfaces, driver setup, and configuration access.",
+    href: `mailto:${site.supportEmail}?subject=LUMIGEAR%20Manual%20Request`,
+    action: "Request manual"
   },
   {
     icon: Download,
     title: "LED Drivers Guide 2026",
-    body: "Hardware family guide for driver selection, form factor planning, and application fit."
+    body: "Hardware family guide for driver selection, form factor planning, and application fit.",
+    href: "https://lumigear.com/wp-content/uploads/2025/11/LED-Drivers-Guide06_20251117.pdf",
+    action: "Open PDF",
+    external: true
   }
 ];
 
@@ -72,27 +79,41 @@ export default function SupportPage() {
             <h2>Downloads and technical resources</h2>
           </div>
           <div className="capability-grid">
-            {downloads.map(({ icon: Icon, title, body }) => (
-              <article
+            {downloads.map(({ icon: Icon, title, body, href, action, external }) => (
+              <a
                 className="capability-card"
+                href={href}
                 id={title === "Programming Tool" ? "software" : undefined}
                 key={title}
+                rel={external ? "noopener noreferrer" : undefined}
+                target={external ? "_blank" : undefined}
               >
                 <Icon size={28} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{body}</p>
-              </article>
+                <span className="resource-action">{action}</span>
+              </a>
             ))}
-            <article className="capability-card" id="certifications">
+            <a
+              className="capability-card"
+              href={`mailto:${site.supportEmail}?subject=LUMIGEAR%20Certification%20Files%20Request`}
+              id="certifications"
+            >
               <HelpCircle size={28} aria-hidden="true" />
               <h3>Certifications</h3>
               <p>Email {site.supportEmail} for certification files, password-protected manuals, software packages, and model-specific support.</p>
-            </article>
-            <article className="capability-card" id="warranty">
+              <span className="resource-action">Email support</span>
+            </a>
+            <a
+              className="capability-card"
+              href={`mailto:${site.supportEmail}?subject=LUMIGEAR%20Warranty%20Review%20Request`}
+              id="warranty"
+            >
               <HelpCircle size={28} aria-hidden="true" />
               <h3>Warranty</h3>
               <p>Contact support with model number, installation details, production date, and field observations for warranty review.</p>
-            </article>
+              <span className="resource-action">Start warranty review</span>
+            </a>
           </div>
         </div>
       </section>

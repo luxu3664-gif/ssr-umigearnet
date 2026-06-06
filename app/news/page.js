@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import { assets, newsPosts } from "@/lib/site-data";
+import { assets, newsPosts, site } from "@/lib/site-data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -28,32 +28,51 @@ export default function NewsPage() {
           </div>
           <div className="post-grid">
             {newsPosts.map((post) => (
-              <article className="post-card" key={post.slug}>
+              <Link className="post-card" href={`/${post.slug}/`} key={post.slug}>
                 <img src={post.image} alt={post.title} loading="lazy" />
                 <p className="eyebrow">{post.date}</p>
-                <h3>
-                  <Link href={`/${post.slug}/`}>{post.title}</Link>
-                </h3>
+                <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
-                <Link className="text-link" href={`/${post.slug}/`}>
+                <span className="text-link">
                   Read More <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </article>
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
       <section className="section section--muted">
-        <div className="container plain-grid">
+        <div className="container resource-grid">
           {[
-            ["case-studies", "Case Studies", "Project examples and application notes for driver selection, dimming behavior, and fixture integration."],
-            ["videos", "Videos", "Product demos, programming walkthroughs, and setup guidance for LUMIGEAR platforms."],
-            ["white-papers", "White Papers", "Technical papers covering dimming, programmable drivers, controls, and lighting system design."]
-          ].map(([id, title, body]) => (
-            <article className="plain-card" id={id} key={id}>
+            [
+              "case-studies",
+              "Case Studies",
+              "Project examples and application notes for driver selection, dimming behavior, and fixture integration.",
+              "Request case studies"
+            ],
+            [
+              "videos",
+              "Videos",
+              "Product demos, programming walkthroughs, and setup guidance for LUMIGEAR platforms.",
+              "Request videos"
+            ],
+            [
+              "white-papers",
+              "White Papers",
+              "Technical papers covering dimming, programmable drivers, controls, and lighting system design.",
+              "Request white papers"
+            ]
+          ].map(([id, title, body, action]) => (
+            <a
+              className="plain-card"
+              href={`mailto:${site.supportEmail}?subject=LUMIGEAR%20${encodeURIComponent(title)}%20Request`}
+              id={id}
+              key={id}
+            >
               <h2>{title}</h2>
               <p>{body}</p>
-            </article>
+              <span className="resource-action">{action}</span>
+            </a>
           ))}
         </div>
       </section>

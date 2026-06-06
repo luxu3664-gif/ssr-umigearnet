@@ -46,7 +46,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${sourceSerif.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${sourceSerif.variable}`}>
       <body>
         <JsonLd data={organizationJsonLd()} />
         <ScrollReveal />

@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 const revealSelector = [
   ".section-heading",
   ".capability-card",
-  ".category-card",
+  ".category-feature",
+  ".category-row",
   ".product-card",
   ".post-card",
   ".plain-card",

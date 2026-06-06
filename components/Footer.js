@@ -54,13 +54,13 @@ export default function Footer() {
           <h2>Support</h2>
           <ul>
             <li>
-              <Link href="/support/">Software</Link>
+              <Link href="/support/#software">Software</Link>
             </li>
             <li>
-              <Link href="/support/">Downloads</Link>
+              <Link href="/support/#downloads">Downloads</Link>
             </li>
             <li>
-              <Link href="/support/">FAQ</Link>
+              <Link href="/support/#faq">FAQ</Link>
             </li>
             <li>
               <Link href="/programmable-drivers/">Programmable Drivers</Link>
@@ -70,11 +70,16 @@ export default function Footer() {
         <div>
           <h2>Newsletter</h2>
           <p>Receive product updates, technical resources, and company news.</p>
-          <form className="newsletter-form">
+          <form
+            className="newsletter-form"
+            action={`mailto:${site.email}?subject=LUMIGEAR%20Newsletter%20Subscription`}
+            method="post"
+            encType="text/plain"
+          >
             <label className="sr-only" htmlFor="newsletter-email">
               Email address
             </label>
-            <input id="newsletter-email" type="email" placeholder="Email address" />
+            <input id="newsletter-email" name="email" type="email" placeholder="Email address" required />
             <button type="submit">Subscribe</button>
           </form>
           <a className="social-link" href={site.linkedin} target="_blank" rel="noreferrer">
