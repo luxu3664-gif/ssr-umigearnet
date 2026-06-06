@@ -177,12 +177,12 @@ export default function ProductFilter({ products }: { products: Product[] }) {
   }
 
   return (
-    <section className="py-20 bg-[#f5f8f7]">
+    <section className="bg-[#f2f5f4] py-20">
       <div className="mx-auto grid w-[min(1180px,calc(100%_-_40px))] grid-cols-[300px_minmax(0,1fr)] gap-8 max-lg:grid-cols-1">
-        <aside className="h-fit rounded-lg border border-[#d8e2e3] bg-white p-5 shadow-[0_14px_36px_rgba(11,23,25,0.08)]">
+        <aside className="h-fit rounded-md border border-[#cbd7d8] bg-gradient-to-b from-white to-[#f8faf9] p-5 shadow-[0_8px_24px_rgba(7,18,20,0.075)]">
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
-              <p className="mb-1 text-xs font-extrabold uppercase tracking-[0.08em] text-[#dcae34]">
+              <p className="mb-1 text-xs font-extrabold uppercase tracking-[0.08em] text-[#c99b2e]">
                 Filter Products
               </p>
               <h2 className="text-xl font-extrabold text-[#0b1719]">LED Drivers</h2>
@@ -197,7 +197,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
             <div className="mb-5 flex flex-wrap gap-2">
               {activeFilters.map(({ key, value }) => (
                 <button
-                  className="rounded-full bg-[#e7f5f4] px-3 py-1.5 text-xs font-extrabold text-[#00666b] transition hover:bg-[#d6eeee] hover:text-[#004f53]"
+                  className="rounded-full bg-[#e1f0ef] px-3 py-1.5 text-xs font-extrabold text-[#005d63] transition hover:bg-[#d7e9e8] hover:text-[#071214]"
                   key={`${key}-${value}`}
                   type="button"
                   onClick={() => toggleFilter(key, value)}
@@ -210,7 +210,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
 
           <div className="grid gap-5">
             {filterGroups.map((group) => (
-              <fieldset className="border-t border-[#e4ecec] pt-4" key={group.key}>
+              <fieldset className="border-t border-[#dfe8e8] pt-4" key={group.key}>
                 <legend className="mb-3 text-sm font-extrabold text-[#0b1719]">
                   {group.title}
                 </legend>
@@ -220,12 +220,12 @@ export default function ProductFilter({ products }: { products: Product[] }) {
 
                     return (
                       <label
-                        className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm font-semibold text-[#425457] transition hover:bg-[#e7f5f4] hover:text-[#00666b]"
+                        className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm font-semibold text-[#34484c] transition hover:bg-[#e1f0ef] hover:text-[#005d63]"
                         key={option}
                       >
                         <input
                           checked={checked}
-                          className="size-4 accent-[#00868d]"
+                          className="size-4 accent-[#007c82]"
                           type="checkbox"
                           onChange={() => toggleFilter(group.key, option)}
                         />
@@ -239,7 +239,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
           </div>
 
           <button
-            className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#d8e2e3] bg-white px-4 py-2 text-sm font-extrabold text-[#0b1719] transition hover:-translate-y-0.5 hover:border-[#00868d] hover:bg-[#e7f5f4] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0"
+            className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-[#cbd7d8] bg-white px-4 py-2 text-sm font-extrabold text-[#071214] transition hover:border-[#007c82] hover:bg-[#e1f0ef] disabled:cursor-not-allowed disabled:opacity-45"
             disabled={!activeCount}
             type="button"
             onClick={resetFilters}
@@ -252,7 +252,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
         <div>
           <div className="mb-5 flex items-end justify-between gap-4 max-sm:flex-col max-sm:items-start">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#dcae34]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#c99b2e]">
                 Matching Products
               </p>
               <h2 className="text-3xl font-extrabold text-[#0b1719]">
@@ -260,7 +260,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
               </h2>
             </div>
             {activeCount ? (
-              <p className="rounded-full bg-[#e7f5f4] px-3 py-1 text-sm font-bold text-[#00666b]">
+              <p className="rounded-full bg-[#e1f0ef] px-3 py-1 text-sm font-bold text-[#005d63]">
                 {activeCount} active filters
               </p>
             ) : null}
@@ -270,7 +270,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
             <div className="grid grid-cols-3 gap-5 max-xl:grid-cols-2 max-sm:grid-cols-1">
               {filteredProducts.map((product) => (
                 <article
-                  className="overflow-hidden rounded-lg border border-[#d8e2e3] bg-white shadow-[0_10px_28px_rgba(11,23,25,0.08)] transition duration-200 hover:-translate-y-1 hover:border-[#00868d]/30 hover:shadow-[0_22px_58px_rgba(11,23,25,0.16)]"
+                  className="overflow-hidden rounded-md border border-[#cbd7d8] bg-white shadow-[0_8px_24px_rgba(7,18,20,0.075)] transition duration-200 hover:-translate-y-0.5 hover:border-[#007c82]/35 hover:shadow-[0_18px_44px_rgba(7,18,20,0.15)]"
                   key={product.slug}
                 >
                   <Link href={`/product/${product.slug}/`}>
@@ -285,7 +285,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
                     <div className="mb-3 flex flex-wrap gap-2">
                       {[product.series, product.output].filter(Boolean).map((item, index) => (
                         <span
-                          className="rounded-full bg-[#e7f5f4] px-2.5 py-1 text-xs font-extrabold text-[#00666b]"
+                          className="rounded-full bg-[#e1f0ef] px-2.5 py-1 text-xs font-extrabold text-[#005d63]"
                           key={`${product.slug}-${item}-${index}`}
                         >
                           {item}
@@ -299,7 +299,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
                       {product.description}
                     </p>
                     <Link
-                      className="mt-auto inline-flex pt-5 text-sm font-extrabold text-[#00868d] transition hover:text-[#00666b]"
+                      className="mt-auto inline-flex pt-5 text-sm font-extrabold text-[#007c82] transition hover:text-[#005d63]"
                       href={`/product/${product.slug}/`}
                     >
                       View details
@@ -309,7 +309,7 @@ export default function ProductFilter({ products }: { products: Product[] }) {
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-[#cbdada] bg-white p-10 text-center">
+            <div className="rounded-md border border-dashed border-[#cbd7d8] bg-white p-10 text-center">
               <h3 className="text-xl font-extrabold text-[#0b1719]">No products match these filters.</h3>
               <p className="mt-2 text-[#687a7e]">Try removing one or more filters.</p>
             </div>
