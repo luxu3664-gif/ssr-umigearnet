@@ -4,7 +4,7 @@ import { ArrowLeft, Download, FileText } from "lucide-react";
 import ContactPanel from "@/components/ContactPanel";
 import JsonLd from "@/components/JsonLd";
 import ProductGrid from "@/components/ProductGrid";
-import { products, productsBySlug } from "@/lib/site-data";
+import { getPrimaryCategoryForProduct, products, productsBySlug } from "@/lib/site-data";
 import { breadcrumbJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -28,6 +28,16 @@ export default async function ProductPage({ params }) {
   const { slug } = await params;
   const product = productsBySlug[slug];
   if (!product) notFound();
+  const primaryCategory = getPrimaryCategoryForProduct(product);
+  const parentCategory =
+    primaryCategory?.slug?.startsWith("architectural-") ||
+    ["constant-voltage-drivers", "premium-drivers", "essence"].includes(primaryCategory?.slug)
+      ? { title: "LED Drivers", slug: "drivers" }
+      : primaryCategory?.slug?.startsWith("lighgting-control/")
+        ? { title: "Lighting Control", slug: "lighgting-control" }
+        : null;
+  const backHref = primaryCategory ? `/product-category/${primaryCategory.slug}/` : "/products/";
+  const backLabel = primaryCategory ? `Back to ${primaryCategory.title}` : "Back to products";
 
   const related = products
     .filter((item) => item.slug !== product.slug && (item.series === product.series || item.group === product.group))
@@ -40,18 +50,47 @@ export default async function ProductPage({ params }) {
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Products", path: "/products/" },
+          ...(parentCategory
+            ? [{ name: parentCategory.title, path: `/product-category/${parentCategory.slug}/` }]
+            : []),
+          ...(primaryCategory
+            ? [{ name: primaryCategory.title, path: `/product-category/${primaryCategory.slug}/` }]
+            : []),
           { name: product.title, path: `/product/${product.slug}/` }
         ])}
       />
+      <section className="catalog-header catalog-header--compact">
+        <div className="container">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">LUMIGEAR</Link>
+            <span>/</span>
+            <Link href="/products/">Products</Link>
+            {parentCategory ? (
+              <>
+                <span>/</span>
+                <Link href={`/product-category/${parentCategory.slug}/`}>{parentCategory.title}</Link>
+              </>
+            ) : null}
+            {primaryCategory ? (
+              <>
+                <span>/</span>
+                <Link href={`/product-category/${primaryCategory.slug}/`}>{primaryCategory.title}</Link>
+              </>
+            ) : null}
+            <span>/</span>
+            <strong>{product.title}</strong>
+          </nav>
+        </div>
+      </section>
       <section className="section">
         <div className="container product-detail">
           <div className="product-detail__media">
             <img src={product.image} alt={product.title} />
           </div>
           <article>
-            <Link className="text-link" href="/products/">
+            <Link className="text-link" href={backHref}>
               <ArrowLeft size={16} aria-hidden="true" />
-              Back to products
+              {backLabel}
             </Link>
             <h1>{product.title}</h1>
             <p className="product-detail__summary">{product.description}</p>
